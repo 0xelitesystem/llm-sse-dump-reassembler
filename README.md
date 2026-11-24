@@ -1,8 +1,8 @@
-# LLM Stream Inspector
+# LLM SSE Dump Reassembler
 
 Paste a raw Server-Sent Events dump from a streaming LLM response and get it parsed, reassembled, and diagnosed in your browser.
 
-**Live demo:** https://0xelitesystem.github.io/llm-stream-inspector/
+**Live demo:** https://0xelitesystem.github.io/llm-sse-dump-reassembler/
 
 ## Use
 
@@ -49,8 +49,8 @@ The only thing written to storage is your light or dark theme choice, saved in `
 ## Run locally
 
 ```bash
-git clone https://github.com/0xelitesystem/llm-stream-inspector
-cd llm-stream-inspector
+git clone https://github.com/0xelitesystem/llm-sse-dump-reassembler
+cd llm-sse-dump-reassembler
 ```
 
 Open `index.html` in any modern browser. Or serve the folder with `python -m http.server 8000` and visit http://localhost:8000/.
