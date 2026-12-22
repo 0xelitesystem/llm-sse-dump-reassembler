@@ -1378,7 +1378,8 @@ var ANTHROPIC_STOP_NOTES = lookupTable({
   tool_use: 'The model stopped to call a tool. Execute the tool and send a tool_result back to continue.',
   pause_turn: 'A server-side tool loop hit its iteration limit. Resend the user message plus this assistant response to resume; do not append a "continue" message.',
   refusal: 'Safety classifiers declined the request. The content array may be empty or partial, and this arrives as a normal 200 response, not an error.',
-  model_context_window_exceeded: 'The context window filled up. This is not the output cap: compact or split the conversation instead of raising max_tokens.'
+  model_context_window_exceeded: 'The context window filled up. This is not the output cap: compact or split the conversation instead of raising max_tokens.',
+  schema_enforcement_failed: 'The output never matched your schema. Discard the response and do not run its tool calls.'
 });
 
 function stopReasonNote(value, format) {
@@ -1497,6 +1498,11 @@ function diagnoseStream(parsed, format, model) {
     out.push(finding('context-window', 'critical', 'Context window exhausted',
       'stop_reason = model_context_window_exceeded.',
       'This is the input side, not the output cap. Raising max output tokens will not help. Compact the conversation, drop stale tool results, or split the work.'));
+  }
+  if (stopValues.indexOf('schema_enforcement_failed') !== -1) {
+    out.push(finding('schema-failed', 'critical', 'The output never matched your schema',
+      'stop_reason = schema_enforcement_failed.',
+      'Structured outputs or strict tool use could not produce valid output. This arrives as a normal 200 response, and content can be empty or cut short. Discard it and do not run its tool calls.'));
   }
   if (stopValues.indexOf('content_filter') !== -1) {
     out.push(finding('content-filter', 'warn', 'A content filter ended the response',
